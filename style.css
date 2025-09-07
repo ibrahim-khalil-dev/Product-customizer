@@ -1,0 +1,236 @@
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f5f5f5;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .container {
+        display: flex;
+        height: 100vh;
+        width: 100vw;
+      }
+
+      /* Removed sidebar styles and updated main glove container to take full width */
+      .glove-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        padding: 40px;
+      }
+
+      .glove-display {
+        max-width: 600px;
+        max-height: 700px;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+      }
+
+      .glove-display:hover {
+        transform: scale(1.02);
+      }
+
+      #glove-svg {
+        width: 100%;
+        height: 100%;
+        max-width: 500px;
+        max-height: 600px;
+        filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.1));
+        transition: all 0.3s ease;
+      }
+
+      /* Updated SVG styling for smooth color transitions */
+      #glove-svg path {
+        transition: fill 0.4s ease, stroke 0.4s ease;
+      }
+
+      /* Expanded color panel and restructured for multiple sections */
+      .color-panel {
+        width: 400px;
+        background-color: #ffffff;
+        border-left: 1px solid #e5e7eb;
+        padding: 20px;
+        overflow-y: auto;
+        max-height: 100vh;
+      }
+
+      .color-panel h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 30px;
+        text-align: center;
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 15px;
+      }
+
+      .color-section {
+        margin-bottom: 35px;
+        padding: 20px;
+        background-color: #f9fafb;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        transition: all 0.3s ease;
+      }
+
+      .color-section:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .color-section h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 15px;
+        text-align: left;
+        text-transform: capitalize;
+      }
+
+      .color-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+
+      .color-swatch {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        cursor: pointer;
+        border: 3px solid transparent;
+        transition: all 0.3s ease;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .color-swatch:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      .color-swatch.selected {
+        border-color: #ef4444;
+        border-width: 4px;
+        transform: scale(1.15);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+      }
+
+      .checkmark {
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .color-swatch.selected .checkmark {
+        opacity: 1;
+      }
+
+      .color-name {
+        text-align: center;
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+        margin-top: 8px;
+      }
+
+      /* Added submit button styling */
+      .submit-button {
+        width: 100%;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      }
+
+      .submit-button:hover {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+      }
+
+      /* Added animation keyframes */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .color-section {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      .color-section:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .color-section:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .color-section:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .color-section:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+      .color-section:nth-child(6) {
+        animation-delay: 0.5s;
+      }
+      .color-section:nth-child(7) {
+        animation-delay: 0.6s;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .color-panel {
+          width: 100%;
+          height: 400px;
+          border-left: none;
+          border-top: 1px solid #e5e7eb;
+        }
+
+        .glove-container {
+          flex: 1;
+          padding: 20px;
+        }
+
+        .color-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+    
